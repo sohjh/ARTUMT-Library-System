@@ -881,8 +881,8 @@ Member ID <i>*</i>
 <input
 id="mid"
 placeholder="e.g. 24SCS05123"
-inputmode="numeric"
-maxlength="7">
+inputmode="text"
+maxlength="10">
 
 
 <button
@@ -910,7 +910,7 @@ stroke-linecap="round">
 
 
 <div class="err">
-Member ID not found. It must be 7 digits.
+Please enter a valid Member ID.
 </div>
 
 </div>
@@ -1741,7 +1741,11 @@ function findMember(){
 
   const m =
     normMember(
-      members[id]
+      members[id] ||
+      Object.values(members).find(
+        record =>
+          String(normMember(record)?.id || '').toUpperCase() === id.toUpperCase()
+      )
     );
 
 
@@ -1919,7 +1923,7 @@ function findMember(){
 
 
     $('mpvS').textContent =
-      'Type a Member ID and press Enter';
+      'Enter a Member ID to view member details';
 
   }
 
@@ -2043,8 +2047,9 @@ $('mid')
 
     e.target.value =
       e.target.value
+      .toUpperCase()
       .replace(
-        /\D/g,
+        /[^A-Z0-9]/g,
         ''
       );
 
@@ -2155,7 +2160,7 @@ $('mscan')
     ){
 
       $('mid').value =
-        '2405123';
+        '24SCS05123';
 
     }
 
@@ -2257,7 +2262,7 @@ function clearAll(){
 
 
   $('mpvS').textContent =
-    'Type a Member ID and press Enter';
+    'Enter a Member ID to view member details';
 
 
   $('bpvT').textContent =
